@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* StudySync brand palette — warm academic tones */
+    --background: 60 30% 97%;          /* #FAFAF7 cream */
+    --foreground: 240 5% 17%;          /* #2A2A2E */
+    --card: 0 0% 100%;
+    --card-foreground: 240 5% 17%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 5% 17%;
+    --primary: 234 100% 68%;           /* #5B6CFF indigo-violet */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 95%;
+    --secondary-foreground: 240 5% 17%;
+    --muted: 240 5% 95%;
+    --muted-foreground: 240 2% 43%;    /* #6B6B70 */
+    --accent: 17 100% 68%;             /* #FF8A5B warm coral */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5% 90%;
+    --input: 240 5% 90%;
+    --ring: 234 100% 68%;
+    --radius: 0.625rem;                /* 10px */
+  }
+
+  .dark {
+    --background: 240 4% 11%;          /* #1A1A1C */
+    --foreground: 0 0% 92%;            /* #EAEAEA */
+    --card: 240 4% 14%;                /* #232326 */
+    --card-foreground: 0 0% 92%;
+    --popover: 240 4% 14%;
+    --popover-foreground: 0 0% 92%;
+    --primary: 234 100% 68%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 4% 20%;
+    --secondary-foreground: 0 0% 92%;
+    --muted: 240 4% 20%;
+    --muted-foreground: 240 3% 63%;
+    --accent: 17 100% 68%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 4% 22%;
+    --input: 240 4% 22%;
+    --ring: 234 100% 68%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Smooth focus rings */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/40;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: "Instrument Serif", Georgia, serif;
+  }
+
+  .font-mono {
+    font-family: "JetBrains Mono", Menlo, monospace;
+  }
+
+  /* Subtle glass card */
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-sm border border-border/60;
+  }
+
+  /* Gradient hero background */
+  .hero-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(234 100% 68% / 0.08) 0%,
+      hsl(17 100% 68% / 0.06) 50%,
+      hsl(60 30% 97%) 100%
+    );
+  }
+
+  .dark .hero-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(234 100% 68% / 0.12) 0%,
+      hsl(17 100% 68% / 0.08) 50%,
+      hsl(240 4% 11%) 100%
+    );
+  }
+}
